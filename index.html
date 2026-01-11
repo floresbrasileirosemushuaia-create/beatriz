@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CRM de Passageiros</title>
   <style>
     body { font-family: Arial, sans-serif; padding: 20px; }
-    .container { max-width: 600px; margin: 0 auto; }
+    .container { max-width: 90%; margin: 0 auto; }
     table { width: 100%; border-collapse: collapse; margin-top: 20px; }
     th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
     th { background-color: #f2f2f2; }
@@ -20,95 +20,45 @@
     <h1>Dados dos Passageiros</h1>
     <table id="passengerTable">
       <thead>
-        <tr>
-          <th>Nome</th>
-          <th>Voo</th>
-          <th>Chegada</th>
-          <th>Hotel</th>
-          <th>Passeio</th>
-          <th>Pagamento</th>
+        <tr id="tableHeader">
+          <!-- Cabeçalhos serão inseridos aqui dinamicamente -->
         </tr>
       </thead>
       <tbody>
-        <!-- Os dados vão ser inseridos aqui -->
+        <!-- Dados serão inseridos aqui -->
       </tbody>
     </table>
   </div>
-  
-  <script>
-    async function fetchPassengerData() {
-      const response = await fetch('URL_DA_SUA_WEB_APP_DO_APPS_SCRIPT');
-      const data = await response.json();
-      const tableBody = document.getElementById('passengerTable').querySelector('tbody');
-      
-      data.forEach(passenger => {
-        const row = tableBody.insertRow();
-        row.insertCell(0).textContent = passenger.Nome || '';
-        row.insertCell(1).textContent = passenger.Voo || '';
-        row.insertCell(2).textContent = passenger.Chegada || '';
-        row.insertCell(3).textContent = passenger.Hotel || '';
-        row.insertCell(4).textContent = passenger.Passeio || '';
-        row.insertCell(5).textContent = passenger.Pagamento || '';
-      });
-    }
 
-    // Chama a função ao carregar a página
-    fetchPassengerData();
-  </script>
-</body>
-</html>
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>CRM de Passageiros</title>
-  <style>
-    body { font-family: Arial, sans-serif; padding: 20px; }
-    .container { max-width: 600px; margin: 0 auto; }
-    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
-    th { background-color: #f2f2f2; }
-    @media (max-width: 600px) {
-      table, th, td { font-size: 12px; }
-    }
-  </style>
-</head>
-<body>
-  <div class="container">
-    <h1>Dados dos Passageiros</h1>
-    <table id="passengerTable">
-      <thead>
-        <tr>
-          <th>Nome</th>
-          <th>Voo</th>
-          <th>Chegada</th>
-          <th>Hotel</th>
-          <th>Passeio</th>
-          <th>Pagamento</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- Os dados vão ser inseridos aqui -->
-      </tbody>
-    </table>
-  </div>
-  
   <script>
     async function fetchPassengerData() {
-      const response = await fetch(https://script.google.com/macros/s/AKfycbyPdgTHXf5VJCgqrumviMT_noM0b-9j9XCtlL_2lx4EcKJtWclOBbV79_KhYWdAXJOz/exec);
+      const response = await fetch('https://script.google.com/macros/s/AKfycbyPdgTHXf5VJCgqrumviMT_noM0b-9j9XCtlL_2lx4EcKJtWclOBbV79_KhYWdAXJOz/exec');
       const data = await response.json();
+      const tableHeader = document.getElementById('tableHeader');
       const tableBody = document.getElementById('passengerTable').querySelector('tbody');
-      
-      data.forEach(passenger => {
-        const row = tableBody.insertRow();
-        row.insertCell(0).textContent = passenger.Nome || '';
-        row.insertCell(1).textContent = passenger.Voo || '';
-        row.insertCell(2).textContent = passenger.Chegada || '';
-        row.insertCell(3).textContent = passenger.Hotel || '';
-        row.insertCell(4).textContent = passenger.Passeio || '';
-        row.insertCell(5).textContent = passenger.Pagamento || '';
-      });
+
+      // Limpa o cabeçalho e o corpo da tabela
+      tableHeader.innerHTML = '';
+      tableBody.innerHTML = '';
+
+      // Se houver dados, cria os cabeçalhos dinamicamente
+      if (data.length > 0) {
+        const headers = Object.keys(data[0]);
+        headers.forEach(header => {
+          const th = document.createElement('th');
+          th.textContent = header;
+          tableHeader.appendChild(th);
+        });
+
+        // Insere os dados nas linhas da tabela
+        data.forEach(passenger => {
+          const row = tableBody.insertRow();
+          headers.forEach(header => {
+            const cell = row.insertCell();
+            cell.textContent = passenger[header] || '';
+          });
+        });
+      }
     }
 
     // Chama a função ao carregar a página
